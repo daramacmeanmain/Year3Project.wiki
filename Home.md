@@ -6,6 +6,5 @@ This is the design document for my app, *MedicTracker*. This app is designed to 
 ## Contents
 ### [System Requirements](https://github.com/daramacmeanmain/Year3Project/wiki/System-Requirements)
 ### [Technology](https://github.com/daramacmeanmain/Year3Project/wiki/Technology)
-### Architecture
 ### Features
 ### Conclusions
