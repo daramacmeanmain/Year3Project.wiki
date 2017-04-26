@@ -26,6 +26,7 @@ In order for the application to function, I needed the application to communicat
 Initially, to confirm that the HTTP requests would be successful, I created a test database along with a PHP script to retrieve data from the Ionic application. Over in Ionic, I created a method in TypeScript which took data from the page's corresponding HTML form, and posted it to server. The PHP script then retrieved the sent data to perform the necessary SQL queries for adding to the database. Once I confirmed the post was successful, I created the correct table for storing users and altered the PHP file and HTML form for the necessary data.  
 I then used a similar process for retrieving data from the server into the application through the use of a `GET` request from Ionic, in which I created a test PHP script with a `SELECT` query to send the data from the table back to the client.
 
+### Implementation
 Once communication was confirmed to be working, I created the necessary tables that make up my database, `user_table` and `med_table`, as outlined above. With the tables created I could set up the necessary PHP files to facilitate the app's queries. The first of which was the query for creating a user profile and inserting the data into the table.
 
 `INSERT INTO user_table(name, username, password) VALUES(:name, :username, :password);`
@@ -62,4 +63,6 @@ With an active prescription in the profile page, the user can select edit or del
 
 The reason for the choice between `user_id` and `username` is that, while the `username` is passed around the profile, the "Add Prescription" page can only pass the `user_id`. Thus both properties can be used for the same task, depending on which parameter was passed.
 
-The `$_SESSION` variable stores the data it's given until `session_destroy()` is called, thus ending the session. This occurs when the user chooses to logout.
+The `$_SESSION` variable stores the data it's given until `session_destroy()` is called. 
+However, in the case of using `ionic serve` to test the app, I encountered an issue in which the session function appeared to be unusable due to the apparent changing of cookie values per HTTP request, in this case the session data in the log in POST being different to the session data in the GET request to retrieve the profile data.  
+Testing on an Android device, however, proved much more reliable and the correct data is sent back and forth between the client and server for the duration of the session. When the user then chooses the "Logout" option from the options menu, the session is ended and they are returned to the home screen.
