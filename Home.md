@@ -8,4 +8,4 @@ This is the design document for my app, *MedicTracker*. This document will cover
 ### [Technology](https://github.com/daramacmeanmain/Year3Project/wiki/Technology)
 ### [Features](https://github.com/daramacmeanmain/Year3Project/wiki/Features)
 ### [Known Issues](https://github.com/daramacmeanmain/Year3Project/wiki/Known-Issues)
-### Conclusions
+### [Conclusions](https://github.com/daramacmeanmain/Year3Project/wiki/Conclusions)
