@@ -1,7 +1,7 @@
 # MedicTracker - Prescription Tracking Mobile Application
 
 ## Introduction
-This is the design document for my app, *MedicTracker*. This app is designed to allow you to create a profile and keep track of any prescriptions and when you should be taking them. 
+This is the design document for my app, *MedicTracker*. This document will cover the system requirements in order to run the application, the technology used to create it and how it was implemented, the features of the app and also outlines a few of the current issues and bugs present in the app.
 
 ## Contents
 ### [System Requirements](https://github.com/daramacmeanmain/Year3Project/wiki/System-Requirements)
