@@ -1,0 +1,2 @@
+# Conclusions
+In conclusion, I feel that I could have achieved more with this project, such as the initial goal of the app being ready to publish to the Google Play Store, had I managed my time more efficiently. An example of which being the case of PHP session issues with `ionic serve` preventing me from progressing for a significant amount of time before discovering what the cause was. That being said, I feel I've gained experience and improved my overall skills set through learning programming languages I had little prior experience with.
