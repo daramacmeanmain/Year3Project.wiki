@@ -6,5 +6,8 @@ In order to insert a new prescription to the `med_table`, the `user_id` must be 
 ### Session
 If the user quits the app without logging out, the app doesn't open the user profile on launch.
 
+### Mobile Data
+When connecting to the database via mobile data, there appears to be an issue in retrieving modified data per session. However, the changes appear when the app is restarted.
+
 ### Edit/Delete
 On some occasions after using various parts of the app, the edit and delete functions don't work until the user logs out of the app and logs back in. This may be due to the `username` parameter not being passed correctly during certain page pushes, which is required for the edit and delete functions to execute.
