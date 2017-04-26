@@ -46,5 +46,20 @@ For the user to log in, they must fill out the log in form with the required `us
 `SELECT med_table.med, med_table.dose, round(12/med_table.frq) as frq FROM user_table INNER JOIN med_table on med_table.user_id = user_table.id WHERE user_table.username = '$username' AND user_table.password = '$password'`
 
 `$username` and `$password` are retrieved by the POST data and used for the MySQL query.  
-The user is then brought to the profile page which displays the data from this query using a GET request.
+The user is then brought to the profile page which displays the data from this query using a GET request. If the user navigates to "Add Prescription" via the side menu, they can add a new prescription which is, in a similar fashion to profile creation, submitted using the following query.
+
+`INSERT INTO med_table (med, dose, frq, user_id) VALUES(:med, :dose, :frq, :uid);`
+
+For the `user_id` a separate GET request had to be called upon launching the "Add Prescription" page to retrieve the id, which is then used to specify which profile the new prescription is applied to.
+
+`SELECT id FROM user_table WHERE username = '$username' limit 1;`
+
+With an active prescription in the profile page, the user can select edit or delete from the options menu. Both work in a similar fashion in which the user specifies the name of whichever prescription will be modified, then can either edit that prescription by adding in the new properties, or deleting the prescription from the table.
+
+`UPDATE med_table INNER JOIN user_table on med_table.user_id = user_table.id SET med_table.med = :nMed, med_table.dose = :dose, med_table.frq = :frq WHERE (user_table.username = :username or user_table.id = :uid) and med_table.med = :med;`
+
+`DELETE med_table.* from med_table INNER JOIN user_table on med_table.user_id = user_table.id WHERE med_table.med = :med and (user_table.username = :username or user_table.id = :uid)`
+
+The reason for the choice between `user_id` and `username` is that, while the `username` is passed around the profile, the "Add Prescription" page can only pass the `user_id`. Thus both properties can be used for the same task, depending on which parameter was passed.
+
 The `$_SESSION` variable stores the data it's given until `session_destroy()` is called, thus ending the session. This occurs when the user chooses to logout.
